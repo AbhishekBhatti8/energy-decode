@@ -1,122 +1,38 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+const WA = 'https://wa.me/919711855082'
+const services = [
+  ['Tarot card reading', 'A reflective reading to explore a question, recognise patterns and consider possible next steps.', '✧'],
+  ['Vastu consultancy', 'Thoughtful guidance on the relationship between your space, its layout and everyday living.', '⌂'],
+  ['Numerology', 'Explore the symbolic language of numbers through name, date and mobile-number analysis.', '123'],
+  ['Chakra & energy practices', 'Chakra-focused practices for self-awareness, balance and personal reflection.', '◉'],
+  ['Pendulum dowsing', 'A focused intuitive practice used as a prompt for reflection and exploration.', '⌁'],
+  ['Courses & training', 'Structured learning journeys for those interested in tarot and pendulum dowsing.', '✦'],
+]
+const articles = [
+  {slug:'tarot-for-self-reflection',category:'Tarot',date:'Learning guide',read:'6 min read',title:'How to use tarot as a tool for self-reflection',excerpt:'A grounded introduction to asking better questions, reading card symbolism and journaling what resonates.',body:[['Begin with a clear question','Tarot can be approached as a reflective practice. Instead of asking for a fixed prediction, try a question that gives you room to think: “What perspective might help me with this situation?”'],['Look at the whole card','Notice the figures, colours, symbols, direction of movement and the feeling the image brings up. Start with what you can actually see before reaching for a memorised meaning.'],['Connect the card to your context','A card meaning is a starting point, not a verdict. Consider how its themes relate to your own circumstances and what practical choices remain available to you.'],['Write down your reflection','Record the question, card, first impressions and one action you can take. Revisit the note later to see what became clearer.']]},
+  {slug:'major-arcana-beginners-guide',category:'Tarot',date:'Learning guide',read:'8 min read',title:'The Major Arcana: a beginner-friendly guide',excerpt:'Meet the 22 archetypal cards and explore the larger themes they bring to a tarot reading.',body:[['A journey through life themes','The Major Arcana contains 22 cards, from The Fool to The World. Readers often interpret them as a sequence of experiences, choices, lessons and transitions.'],['Read symbols, not just keywords','Each card includes visual details that can add nuance. Look at posture, setting, objects, colours and relationships between figures.'],['Keep interpretation open','A card does not guarantee an event. It can offer a symbolic lens for considering a situation, your response and the options in front of you.']]},
+  {slug:'vastu-home-layout-basics',category:'Vastu',date:'Practical overview',read:'7 min read',title:'Vastu and home layouts: where to begin',excerpt:'A practical introduction to observing directions, entrances and room functions before making changes.',body:[['Start with an accurate plan','Before interpreting a layout, prepare a clear floor plan and identify north. Note the main entrance, room boundaries and major fixed features.'],['Observe how each space is used','Record the actual function of each room, circulation paths, natural light and ventilation. The lived experience of a space matters alongside traditional frameworks.'],['Avoid rushed structural changes','Begin with observation and low-disruption adjustments. For structural, electrical or safety work, consult the appropriate qualified professional.']]},
+  {slug:'chaldean-numerology-introduction',category:'Numerology',date:'Learning guide',read:'6 min read',title:'An introduction to Chaldean numerology',excerpt:'Understand the basic idea of name-number mapping and how numerology readings are commonly approached.',body:[['What is Chaldean numerology?','Chaldean numerology is one traditional system for associating numbers with letters. Practitioners use these associations to explore symbolic interpretations of names.'],['Name and birth-date numbers','Different numerology approaches may examine a name and date of birth separately. Be clear about the method being used and how calculations are performed.'],['Treat it as a reflective framework','Numerology is a spiritual or symbolic practice, not a scientifically validated way to predict outcomes. Use it as a prompt for reflection rather than a substitute for important decisions.']]},
+  {slug:'chakra-awareness-everyday-life',category:'Energy',date:'Wellbeing reflection',read:'5 min read',title:'Chakra awareness in everyday life',excerpt:'A gentle overview of the chakra model and simple ways to bring more attention to your daily routines.',body:[['A traditional energy framework','The chakra system is used in several spiritual traditions and modern wellness practices. Different schools describe the centres and their associations in different ways.'],['Notice your own experience','You might use a short breathing pause, journaling or a body-awareness practice to check in with how you feel. Keep practices comfortable and adapt them to your needs.'],['Keep wellbeing grounded','Energy practices are not medical treatment. For physical or mental health concerns, seek advice from an appropriately qualified healthcare professional.']]},
+  {slug:'choosing-a-tarot-question',category:'Tarot',date:'Quick read',read:'4 min read',title:'Five ways to frame a more useful tarot question',excerpt:'Move from yes-or-no certainty toward open questions that support insight, agency and thoughtful next steps.',body:[['Ask what you can explore','Try “What should I understand about…?” or “What perspective am I missing?”'],['Focus on your choices','Questions about your own response can be more constructive than trying to determine another person’s private thoughts.'],['Keep it specific','A clear context helps you connect the card symbolism to the situation you are reflecting on.']]},
+]
+const nav = [['Home','/'],['Services','/services'],['About','/about'],['Articles','/articles'],['Contact','/contact']]
+const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
-}
-
+function Header(){return <header className="site-header"><a className="brand" href="/"><span className="brand-lotus">✿</span><span>ENERGYY <b>DECODE</b><small>CLARITY · ENERGY · GROWTH</small></span></a><nav>{nav.map(([n,u])=><a key={u} href={u}>{n}</a>)}</nav><a className="header-book" href={WA} target="_blank" rel="noreferrer">Book a consultation <span>↗</span></a></header>}
+function Footer(){return <footer className="footer"><div><a className="brand" href="/"><span className="brand-lotus">✿</span><span>ENERGYY <b>DECODE</b><small>CLARITY · ENERGY · GROWTH</small></span></a><p>Thoughtful spiritual guidance for modern life.</p></div><div className="footer-nav">{nav.map(([n,u])=><a key={u} href={u}>{n}</a>)}</div><div className="footer-contact"><b>Start a conversation</b><a href={WA} target="_blank" rel="noreferrer">WhatsApp ↗</a><small>© {new Date().getFullYear()} Energyy Decode</small></div></footer>}
+function Hero(){return <section className="hero"><div className="hero-copy"><span className="eyebrow"><i/> TAROT · VASTU · NUMEROLOGY · ENERGY</span><h1>Decode your energy.<br/><em>Discover your direction.</em></h1><p>Explore thoughtful spiritual guidance, traditional practices and fresh perspectives for the questions that matter in everyday life.</p><div className="hero-buttons"><a className="btn-primary" href="/services">Explore services <span>↗</span></a><a className="btn-secondary" href="/about">Meet Abhishek</a></div><div className="hero-trust"><span>✧ Personal guidance</span><span>✧ Online consultations</span><span>✧ Learning & growth</span></div></div><div className="hero-visual"><div className="hero-halo"/><div className="hero-orbit"/><div className="hero-card card-one"><span>XVII</span><b>✧</b><small>THE STAR</small></div><div className="hero-card card-two"><span>0</span><b>☼</b><small>THE FOOL</small></div><div className="hero-caption">A moment to pause.<br/><i>A space to see clearly.</i></div></div><div className="hero-bottom"><span>ENERGYY DECODE / A PERSONAL SPACE FOR INSIGHT</span><span>SCROLL TO EXPLORE ↓</span></div></section>}
+function ServiceCards(){return <div className="service-grid">{services.map(([title,desc,icon],i)=><a className="service-card" href="/services" key={title}><span className="service-count">0{i+1}</span><span className="service-icon">{icon}</span><h3>{title}</h3><p>{desc}</p><span className="service-arrow">Explore <b>↗</b></span></a>)}</div>}
+function ArticleCard({a}){return <a className="article-card" href={'/articles/'+a.slug}><div className={'article-art art-'+a.category.toLowerCase()}><span>{a.category}</span><b>{a.category==='Tarot'?'✧':a.category==='Vastu'?'⌂':a.category==='Numerology'?'123':'◉'}</b></div><div className="article-meta">{a.date} <span>·</span> {a.read}</div><h3>{a.title}</h3><p>{a.excerpt}</p><span className="read-link">Read article ↗</span></a>}
+function Journal({limit=3}){return <div className="article-grid">{articles.slice(0,limit).map(a=><ArticleCard a={a} key={a.slug}/>)}</div>}
+function Home(){return <><Hero/><section className="intro-band"><span>ANCIENT WISDOM, CONSIDERED FOR MODERN LIFE</span><p>Explore the practices. <em>Keep your own perspective.</em></p></section><section className="section services-preview"><div className="section-head"><div><span className="kicker">AREAS OF EXPERTISE</span><h2>Guidance for the<br/><em>whole picture.</em></h2></div><p>Different practices can offer different ways to reflect, learn and explore your next steps.</p></div><ServiceCards/><a className="section-link" href="/services">Discover all services ↗</a></section><section className="about-preview"><div className="portrait-art"><span className="portrait-ring"/><span className="portrait-symbol">✧</span><small>ENERGYY DECODE</small></div><div className="about-preview-copy"><span className="kicker">MEET YOUR GUIDE</span><h2>A thoughtful space<br/>for <em>your questions.</em></h2><p>I'm Abhishek, a tarot reader and spiritual consultant working across tarot, Vastu, numerology and energy-focused practices. My approach is centred on clarity, reflection and a positive perspective — without fear or judgement.</p><a className="section-link" href="/about">Get to know Abhishek ↗</a></div></section><section className="journal-preview"><div className="section-head"><div><span className="kicker">THE JOURNAL</span><h2>Read. Reflect. <em>Explore.</em></h2></div><p>Guides and perspectives on tarot, Vastu, numerology and energy — created to make traditional ideas easier to explore.</p></div><Journal/><a className="section-link" href="/articles">Visit articles & publications ↗</a></section><section className="contact-banner"><span className="kicker">WHEN YOU'RE READY</span><h2>Start with a question.<br/><em>Continue with clarity.</em></h2><p>Connect to explore a consultation or learning opportunity.</p><a className="btn-gold" href={WA} target="_blank" rel="noreferrer">Connect on WhatsApp ↗</a></section></>}
+function PageIntro({kicker,title,desc}){return <div className="page-intro"><span className="kicker">{kicker}</span><h1>{title}</h1><p>{desc}</p></div>}
+function ServicesPage(){return <><PageIntro kicker="WAYS TO EXPLORE" title={<>Practices for insight,<br/><em>learning & reflection.</em></>} desc="Explore the different areas of guidance offered through Energyy Decode. Each practice has its own language, methods and ways of looking at a question."/><section className="page-section"><ServiceCards/><div className="service-note"><b>Not sure where to begin?</b><p>Share a little about what you are looking for and we can discuss which approach may be a good starting point.</p><a className="btn-primary" href={WA} target="_blank" rel="noreferrer">Ask on WhatsApp ↗</a></div></section></>}
+function AboutPage(){return <><PageIntro kicker="ABOUT ENERGYY DECODE" title={<>Meet <em>Tarot Abhishek.</em></>} desc="A personal approach to tarot, energy and spiritual guidance."/><section className="about-page"><div className="portrait-art portrait-large"><span className="portrait-ring"/><span className="portrait-symbol">✧</span><small>ENERGYY DECODE</small></div><div><span className="kicker">A LITTLE ABOUT ME</span><h2>Guidance rooted in<br/><em>curiosity & clarity.</em></h2><p>I'm Abhishek, a tarot reader and spiritual consultant drawn to the ways traditional practices can offer a fresh perspective on modern life.</p><p>My areas of work include Tarot Card Reading, Vastu Consultancy, Numerology, Pendulum Dowsing and chakra-focused energy practices. I also enjoy helping people learn these systems through structured guidance and training.</p><p>I believe a reading or consultation should create room for reflection, not fear. My intention is to help you explore a question, understand different perspectives and consider your next steps with greater awareness.</p><h3>Areas of expertise</h3><ul className="expertise-list">{['Tarot Card Reader','Vastu Consultant','Numerologist','Pendulum Dowsing','Energy & Chakra Practices','Tarot Learning & Training'].map(x=><li key={x}>✧ {x}</li>)}</ul><a className="btn-primary" href={WA} target="_blank" rel="noreferrer">Connect with Abhishek ↗</a></div></section></>}
+function ArticlesPage(){const [q,setQ]=useState('');const [cat,setCat]=useState('All');const cats=['All','Tarot','Vastu','Numerology','Energy'];const filtered=useMemo(()=>articles.filter(a=>(cat==='All'||a.category===cat)&&[a.title,a.excerpt,a.category].join(' ').toLowerCase().includes(q.toLowerCase())),[q,cat]);return <><PageIntro kicker="THE ENERGYY DECODE JOURNAL" title={<>Ideas to read,<br/><em>reflect & return to.</em></>} desc="Explore practical introductions and thoughtful perspectives across tarot, Vastu, numerology and energy practices. New publications will be added as the journal grows."/><section className="page-section"><div className="article-tools"><label className="search-box"><span>⌕</span><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search articles and topics"/></label><div className="category-tabs">{cats.map(c=><button className={cat===c?'active':''} onClick={()=>setCat(c)} key={c}>{c}</button>)}</div></div><p className="results-count">{filtered.length} {filtered.length===1?'article':'articles'} · Browse the journal</p><div className="article-grid">{filtered.map(a=><ArticleCard a={a} key={a.slug}/>)}</div>{filtered.length===0&&<p>No articles match that search. Try another topic.</p>}</section></>}
+function ArticlePage({slug}){const a=articles.find(x=>x.slug===slug);if(!a)return <PageIntro kicker="JOURNAL" title="Article not found" desc="This article may have moved. Browse the journal for more reading."/>;return <><div className="article-hero"><a className="back-link" href="/articles">← Back to journal</a><span className="kicker">{a.category} · {a.date} · {a.read}</span><h1>{a.title}</h1><p>{a.excerpt}</p><div className={'article-art article-cover art-'+a.category.toLowerCase()}><span>{a.category}</span><b>{a.category==='Tarot'?'✧':a.category==='Vastu'?'⌂':a.category==='Numerology'?'123':'◉'}</b></div></div><article className="article-body">{a.body.map(([h,p])=><section key={h}><h2>{h}</h2><p>{p}</p></section>)}<aside>These articles are educational and reflective in nature. Spiritual practices are not a substitute for professional medical, legal or financial advice.</aside><a className="btn-primary" href={WA} target="_blank" rel="noreferrer">Discuss a consultation ↗</a></article><section className="journal-preview related"><div className="section-head"><div><span className="kicker">KEEP EXPLORING</span><h2>More from <em>the journal.</em></h2></div></div><Journal/></section></>}
+function ContactPage(){return <><PageIntro kicker="GET IN TOUCH" title={<>Let's begin with<br/><em>a conversation.</em></>} desc="For consultations, learning enquiries or general questions, reach out directly."/><section className="contact-page"><div className="contact-card"><span className="contact-icon">✧</span><h2>Connect with Abhishek</h2><p>Send a message on WhatsApp to share what you would like to explore.</p><a className="btn-primary" href={WA} target="_blank" rel="noreferrer">Open WhatsApp ↗</a></div><div className="contact-card pale"><span className="contact-icon">◷</span><h2>Online guidance</h2><p>Consultation details and next steps can be discussed directly. Service pricing will be added separately when ready.</p></div></section></>}
+function App(){const path=window.location.pathname.replace(/\/$/,'')||'/';let page;if(path==='/')page=<Home/>;else if(path==='/services')page=<ServicesPage/>;else if(path==='/about')page=<AboutPage/>;else if(path==='/articles')page=<ArticlesPage/>;else if(path.startsWith('/articles/'))page=<ArticlePage slug={path.split('/')[2]}/>;else if(path==='/contact')page=<ContactPage/>;else page=<PageIntro kicker="ENERGYY DECODE" title="Page coming soon" desc="Please explore the journal, services or contact page."/>;useEffect(()=>{const article=articles.find(a=>path==='/articles/'+a.slug);document.title=article?article.title+' | Energyy Decode':({ '/':'Energyy Decode | Tarot, Vastu, Numerology & Energy Guidance','/services':'Services | Energyy Decode','/about':'About Abhishek | Energyy Decode','/articles':'Articles & Publications | Energyy Decode','/contact':'Contact | Energyy Decode'}[path]||'Energyy Decode');const d=document.querySelector('meta[name="description"]');if(d)d.setAttribute('content',article?.excerpt||'Explore tarot, Vastu, numerology and energy guidance with Energyy Decode. Read articles, explore services and connect with Abhishek.');},[path]);return <div className="site-shell"><Header/><main>{page}</main><Footer/></div>}
 export default App
