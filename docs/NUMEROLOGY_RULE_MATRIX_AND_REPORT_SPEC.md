@@ -159,13 +159,22 @@ Paid report should add:
 9. Optional wallpaper, mobile case colour, charging direction and yantra references as a separate remedies appendix.
 10. Clear source-traceability appendix and report generation date.
 
+## Mobile numerology remedies: wallpapers and yantras
+
+The Mobile Wallpaper Manifestation bonus and Yantras bonus are part of the mobile numerology remedies layer, not unrelated extras. They should be available in both report tiers at different levels of detail:
+
+- Free preview: show a small number of relevant remedy categories and a sample wallpaper/yantra suggestion when the source mapping is clear.
+- Paid report: include the complete applicable wallpaper/intention suggestions, mobile case colour, charging direction, and relevant planetary yantra references. Explain the source mapping (for example, Moolank or the identified number pattern) beside each suggestion.
+- Keep remedies distinct from the deterministic number score. A wallpaper or yantra must not change a mobile candidate's Class 2 or Class 3 ranking.
+- Store source provenance for every suggestion. The wallpaper PDF is image-led; inspect each page before assigning its exact intention or planetary association. The Yantras PDF contains nine planetary yantra references.
+
 ## Customer-facing language and safety
 
 Use a visible note such as:
 
 "These interpretations are based on traditional numerology course material and are indicative, belief-based observations only. They are not scientifically validated predictions and should not be treated as certainty."
 
-The source catalogue may contain references to illness, fertility, accidents, death, self-harm, criminality and legal outcomes. The product must not tell a customer that a number predicts death, diagnoses a disease, establishes infertility, predicts an accident, or determines a legal outcome. It may describe non-diagnostic themes such as "traditional source associates this pattern with health-related caution" or "the source labels this as a relationship/family concern" and advise users to seek qualified medical, legal or financial guidance for real-world concerns. Do not repeat self-harm claims. Never recommend delaying or replacing professional care. Preserve source wording in internal provenance only where necessary for audit, not as a customer-facing prediction.
+The source catalogue contains serious associations, including health, fertility, accidents, family, death and legal themes. Preserve the source association in a clearly labelled combination-level interpretation catalogue, with exact pair and source page provenance. Do not convert the association into a claim that a specific person will experience the event, a medical diagnosis, or a reliable forecast. Use wording such as "the course material associates this combination with..." and "this is an indicative traditional numerology interpretation, not an established prediction." Do not repeat self-harm claims. Never recommend delaying or replacing professional care. The report should distinguish the source's combination-level theme from the person's actual circumstances. Preserve source wording in internal provenance only where necessary for audit, not as a customer-facing prediction.
 
 ## Implementation order
 
