@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 
 const WA = 'https://wa.me/919711855082'
-const SOCIAL_LINKS = { youtube: '', instagram: '', facebook: '' }
+const SOCIAL_LINKS = { youtube: 'https://www.youtube.com/@theenergydecode', instagram: 'https://www.instagram.com/theenergydecode/', facebook: 'https://www.facebook.com/profile.php?id=61593838785733' }
 const services = [
   ['Tarot card reading', 'A reflective reading to explore a question, recognise patterns and consider possible next steps.', '✧'],
   ['Vastu consultancy', 'Thoughtful guidance on the relationship between your space, its layout and everyday living.', '⌂'],
