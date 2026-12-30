@@ -5,9 +5,10 @@ or accept uploaded file bytes; persistence and authenticated uploads are separat
 milestones.
 """
 from datetime import date
+import re
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
 
 
 NonEmptyText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
@@ -25,6 +26,13 @@ class IntakeBase(BaseModel):
     primary_concern: str | None = Field(default=None, max_length=1500)
     privacy_consent: Literal[True]
     marketing_consent: bool = False
+
+    @field_validator("email")
+    @classmethod
+    def validate_email_format(cls, value):
+        if value is not None and not re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+", value):
+            raise ValueError("Enter a valid email address.")
+        return value
 
     @model_validator(mode="after")
     def require_contact_method(self):
