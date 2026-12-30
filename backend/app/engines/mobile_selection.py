@@ -73,8 +73,11 @@ def select_mobile_total(dob: str, goal: str = "general") -> dict[str, Any]:
     lucky_compatible = [n for n in compatible if n in p["common_lucky"]]
 
     if missing_compatible:
-        priority_reason = "Compatible beneficial totals missing from the personal Lo Shu grid receive first priority."
-        ranked = missing_compatible + [n for n in lucky_compatible if n not in missing_compatible]
+        # Preserve the explicit Class 1 worked-example priority: 5 is selected
+        # ahead of other missing compatible roots when it is available.
+        preferred_missing = [n for n in (5, 6, 3, 1) if n in missing_compatible]
+        priority_reason = "Missing compatible totals are prioritised using the documented worked-example preference; common-lucky compatibility is shown separately."
+        ranked = preferred_missing + [n for n in lucky_compatible if n not in preferred_missing]
         ranked += [n for n in compatible if n not in ranked]
         selection_mode = "missing_grid_priority"
     else:
