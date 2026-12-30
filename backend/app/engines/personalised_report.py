@@ -18,6 +18,7 @@ from app.engines.numerology import (
 )
 from app.engines.mobile_selection import compare_mobile_numbers, select_mobile_total
 from app.engines.personal_year_forecast import personal_year_forecast
+from app.engines.report_enrichment import build_report_enrichment
 
 
 REPORT_PRODUCT = {
@@ -102,7 +103,16 @@ def build_personalised_report(
             **compare_mobile_numbers(candidate_mobile_numbers, dob, goal),
         }
 
+    enrichment = build_report_enrichment(
+        full_name=clean_name,
+        goal=goal,
+        birth_number=profile["birth_number"],
+        destiny_number=profile["destiny_number"],
+        missing_digits=grid["missing"],
+    )
+
     return {
+        **enrichment,
         "report": {
             **REPORT_PRODUCT,
             "report_schema_version": "1.0",
@@ -141,7 +151,8 @@ def build_personalised_report(
             "Numerology is a traditional belief-based practice and is not scientifically validated.",
             "The forecast describes reflective themes, not guaranteed events or outcomes.",
             "No health, fertility, accident, death, legal or financial outcome is diagnosed or predicted.",
-            "Remedy mappings from wallpaper and yantra materials are not yet integrated into this report payload.",
+            "The optional remedy and crystal guidance is general Energyy Decode editorial content, not a remedy mapping extracted from the uploaded wallpaper or yantra PDFs.",
+            "Crystal recommendations are symbolic and optional; they are not scientifically established treatments or guaranteed remedies.",
             "Class 4 Vedic Grid patterns are not yet integrated because their full pattern catalogue needs source verification.",
         ],
     }
