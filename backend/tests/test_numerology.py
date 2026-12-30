@@ -12,7 +12,7 @@ class NumerologyTests(unittest.TestCase):
     def test_lo_shu_counts_include_full_year_digits(self):
         grid = lo_shu_grid("1987-05-14")
         self.assertEqual(grid["counts"]["1"], 2)
-        self.assertEqual(grid["counts"]["8"], 2)
+        self.assertEqual(grid["counts"]["8"], 1)
 
     def test_chaldean_mapping(self):
         self.assertEqual(chaldean_name("ABC")["compound_number"], 6)
