@@ -1,0 +1,39 @@
+name: Frontend CI
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - "frontend/**"
+      - "netlify.toml"
+      - ".nvmrc"
+      - ".github/workflows/frontend-ci.yml"
+  pull_request:
+    branches: [dev]
+    paths:
+      - "frontend/**"
+      - "netlify.toml"
+      - ".nvmrc"
+      - ".github/workflows/frontend-ci.yml"
+
+jobs:
+  frontend-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Set up Node.js 26 LTS
+        uses: actions/setup-node@v6
+        with:
+          node-version: "26.15.1"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+      - name: Run ESLint
+        working-directory: frontend
+        run: npm run lint
+      - name: Build production bundle
+        working-directory: frontend
+        run: npm run build
