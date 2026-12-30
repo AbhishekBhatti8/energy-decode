@@ -1,6 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from app.schemas.intake import IntakePayload, TarotReadingRequest, validate_intake_payload
+from app.api.google_drive_oauth import router as google_drive_oauth_router
 
 from app.engines.numerology import numerology_profile
 from app.engines.mobile_selection import compare_mobile_numbers
@@ -10,6 +11,9 @@ app = FastAPI(
     title="Energy Decode API",
     version="0.2.0",
 )
+
+
+app.include_router(google_drive_oauth_router)
 
 
 class MobileCompareRequest(BaseModel):
