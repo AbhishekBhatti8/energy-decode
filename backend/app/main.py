@@ -3,6 +3,7 @@ from pydantic import BaseModel, Field
 
 from app.engines.numerology import numerology_profile
 from app.engines.mobile_selection import compare_mobile_numbers
+from app.engines.personal_year_forecast import personal_year_forecast
 
 app = FastAPI(
     title="Energy Decode API",
@@ -14,6 +15,12 @@ class MobileCompareRequest(BaseModel):
     date_of_birth: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
     mobile_numbers: list[str] = Field(min_length=1, max_length=20)
     goal: str = Field(default="general", max_length=40)
+
+
+class PersonalYearForecastRequest(BaseModel):
+    date_of_birth: str = Field(pattern=r"^\\d{4}-\\d{2}-\\d{2}$")
+    start_year: int | None = Field(default=None, ge=1900, le=2200)
+    years: int = Field(default=10, ge=1, le=10)
 
 
 class NumerologyPreviewRequest(BaseModel):
@@ -51,6 +58,20 @@ def numerology_preview(payload: NumerologyPreviewRequest):
             house=payload.house_number,
             mobile=payload.mobile_number,
             year=payload.forecast_year,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+
+@app.post("/api/numerology/personal-year-forecast")
+def numerology_personal_year_forecast(payload: PersonalYearForecastRequest):
+    """Return a deterministic calendar-year Personal Year forecast."""
+    try:
+        return personal_year_forecast(
+            dob=payload.date_of_birth,
+            start_year=payload.start_year,
+            years=payload.years,
         )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
