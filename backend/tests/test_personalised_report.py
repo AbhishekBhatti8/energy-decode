@@ -11,6 +11,11 @@ class PersonalisedReportTests(unittest.TestCase):
         self.assertEqual(report["report"]["product_code"], "NUMEROLOGY_COMPLETE")
         self.assertEqual(len(report["ten_year_forecast"]["years"]), 10)
         self.assertEqual(report["ten_year_forecast"]["start_year"], 2027)
+        self.assertIn("executive_summary", report)
+        self.assertEqual(len(report["life_area_reflections"]), 5)
+        self.assertTrue(report["remedy_plan"]["practices"])
+        self.assertTrue(report["remedy_plan"]["crystal_guidance"])
+        self.assertEqual(len(report["90_day_action_plan"]), 3)
 
     def test_report_includes_mobile_analysis_when_single_number_supplied(self):
         report = build_personalised_report(
