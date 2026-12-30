@@ -34,5 +34,18 @@
 - Consider static pre-rendering/SSG for article routes before launch so crawlers receive complete article HTML without depending solely on client-side rendering.
 - Do not publish thin, repetitive, scraped or keyword-stuffed content. Prioritise original usefulness and trust.
 
+## Article content registry
+
+Article records are centralised in `frontend/src/data/articles.js` and imported by the journal listing and article detail views. Each record currently supports:
+
+- Stable `slug`, title, category, excerpt and article body.
+- Reading-time label and editorial format label.
+- `author` for the displayed content owner.
+- `status` for editorial workflow tracking.
+- `publishedAt` for a future confirmed publication date.
+- `metaDescription` for article-specific search snippets.
+
+The current starter records are marked `draft`, with `publishedAt: null`. They remain visible in the current public prototype, so they must be reviewed before a production launch. A future CMS or automation integration should only publish records that have passed human approval; it should not treat the presence of a record in this file as publication approval.
+
 ## Current v1 implementation
 The website currently includes a client-rendered article library with category filtering, search and six starter educational drafts. They are starter copy for review, not a claim of externally researched or published content. The domain, canonical URLs, sitemap and Search Console property are intentionally not guessed.
