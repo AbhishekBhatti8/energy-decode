@@ -5,7 +5,9 @@ environment variables. Never log or commit the token.
 """
 import hmac
 import html
+import logging
 import os
+import re
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
@@ -19,6 +21,15 @@ security = HTTPBasic()
 
 SCOPES = ["https://www.googleapis.com/auth/drive.file"]
 STATE_MAX_AGE_SECONDS = 600
+logger = logging.getLogger(__name__)
+
+
+def _safe_error_code(value: object) -> str:
+    """Return a short provider error identifier without logging response secrets."""
+    if not isinstance(value, str):
+        return "unknown"
+    cleaned = re.sub(r"[^a-zA-Z0-9_.-]", "", value)[:80]
+    return cleaned or "unknown"
 
 
 def _required_env(name: str) -> str:
@@ -93,7 +104,17 @@ def google_drive_oauth_callback(request: Request):
     try:
         flow.fetch_token(authorization_response=str(request.url))
     except Exception as exc:
-        raise HTTPException(status_code=400, detail="Google token exchange failed. Check the redirect URI and OAuth client configuration.") from exc
+        response = getattr(exc, "response", None)
+        http_status = getattr(response, "status_code", None) or getattr(exc, "status_code", None)
+        oauth_error = _safe_error_code(getattr(exc, "error", None))
+        logger.warning(
+            "Google OAuth token exchange failed: exception_type=%s http_status=%s oauth_error=%s",
+            type(exc).__name__,
+            http_status if isinstance(http_status, int) else "unknown",
+            oauth_error,
+        )
+        diagnostic = f"Google token exchange failed (type={type(exc).__name__}, http_status={http_status if isinstance(http_status, int) else 'unknown'}, oauth_error={oauth_error}). Check Railway logs for this diagnostic."
+        raise HTTPException(status_code=400, detail=diagnostic) from None
 
     refresh_token = flow.credentials.refresh_token
     if not refresh_token:
