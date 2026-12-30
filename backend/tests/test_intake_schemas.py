@@ -6,7 +6,8 @@ from app.schemas.intake import (
     AstrologyIntake,
     AstroVastuIntake,
     BirthDetails,
-    NumerologyIntake,\n    TarotReadingRequest,
+    NumerologyIntake,
+    TarotReadingRequest,
     VastuIntake,
 )
 
