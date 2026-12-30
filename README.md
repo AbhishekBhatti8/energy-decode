@@ -16,7 +16,8 @@ Implemented on the `dev` branch:
 - Home, Services, About, Articles, individual article and Contact page views.
 - Service overview cards linking to six individual service detail routes.
 - Individual Tarot, Vastu, Numerology, Chakra & Energy, Pendulum Dowsing, and Courses & Training pages with enquiry CTAs.
-- Article search and category filtering, with six starter educational drafts.
+- Article search and category filtering, powered by a central article registry at `frontend/src/data/articles.js`.
+- Article records include editorial status, author, optional publication date and per-article SEO description fields. The six starter articles remain drafts requiring review.
 - WhatsApp consultation links.
 - YouTube, Instagram and Facebook profile links.
 - Initial page titles and meta-description handling.
