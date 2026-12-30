@@ -22,9 +22,7 @@ class PersonalYearForecastTests(unittest.TestCase):
         self.assertEqual(result["years"][0]["theme"], "Management and material goals")
 
     def test_default_starts_next_calendar_year(self):
-        with patch("app.engines.personal_year_forecast.date") as mocked_date:
-            mocked_date.today.return_value = date(2026, 12, 30)
-            result = personal_year_forecast("1987-10-14")
+        result = personal_year_forecast("1987-10-14", today=date(2026, 12, 30))
         self.assertEqual(result["start_year"], 2027)
         self.assertEqual(result["end_year"], 2036)
 
