@@ -102,7 +102,18 @@ def google_drive_oauth_callback(request: Request):
 
     flow = _flow(state=signed_state)
     try:
-        flow.fetch_token(authorization_response=str(request.url))
+        # Railway terminates TLS at its proxy, so the ASGI request may appear
+        # as http internally even though the browser used the public HTTPS URL.
+        # Rebuild the callback URL from our explicitly configured HTTPS redirect
+        # URI and the original query string; never trust forwarded host headers.
+        redirect_uri = _required_env("GOOGLE_OAUTH_REDIRECT_URI")
+        callback_query = request.url.query
+        if not callback_query:
+            raise HTTPException(status_code=400, detail="OAuth callback is missing its query parameters.")
+        authorization_response = f"{redirect_uri}?{callback_query}"
+        flow.fetch_token(authorization_response=authorization_response)
+    except HTTPException:
+        raise
     except Exception as exc:
         response = getattr(exc, "response", None)
         http_status = getattr(response, "status_code", None) or getattr(exc, "status_code", None)
