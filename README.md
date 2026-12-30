@@ -14,7 +14,8 @@ Implemented on the `dev` branch:
 
 - Responsive public-site shell with shared header and footer.
 - Home, Services, About, Articles, individual article and Contact page views.
-- Starter service overview cards.
+- Service overview cards linking to six individual service detail routes.
+- Individual Tarot, Vastu, Numerology, Chakra & Energy, Pendulum Dowsing, and Courses & Training pages with enquiry CTAs.
 - Article search and category filtering, with six starter educational drafts.
 - WhatsApp consultation links.
 - YouTube, Instagram and Facebook profile links.
@@ -23,7 +24,7 @@ Implemented on the `dev` branch:
 
 Not yet production-complete:
 
-- Detailed individual service pages and final approved service copy.
+- Final approved service copy, pricing and session-specific details (service detail page structure is now in place).
 - Final portrait and editorial imagery.
 - Expanded, researched and editorially approved articles.
 - XML sitemap, canonical production URLs and structured data.
