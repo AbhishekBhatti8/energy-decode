@@ -18,7 +18,7 @@ class MobileCompareRequest(BaseModel):
 
 
 class PersonalYearForecastRequest(BaseModel):
-    date_of_birth: str = Field(pattern=r"^\\d{4}-\\d{2}-\\d{2}$")
+    date_of_birth: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
     start_year: int | None = Field(default=None, ge=1900, le=2200)
     years: int = Field(default=10, ge=1, le=10)
 
