@@ -45,7 +45,12 @@ Article records are centralised in `frontend/src/data/articles.js` and imported 
 - `publishedAt` for a future confirmed publication date.
 - `metaDescription` for article-specific search snippets.
 
-The current starter records are marked `draft`, with `publishedAt: null`. They remain visible in the current public prototype, so they must be reviewed before a production launch. A future CMS or automation integration should only publish records that have passed human approval; it should not treat the presence of a record in this file as publication approval.
+The current starter records are marked `draft`, with `publishedAt: null`. The public website now filters the article listing, home-page journal preview and article detail routes to records with `status: 'published'`. Draft and archived records remain in the source registry for editorial work but are not exposed as public article pages. A future CMS or automation integration should only publish records that have passed human approval; it should not treat the presence of a record in this file as publication approval.
 
 ## Current v1 implementation
 The website currently includes a client-rendered article library with category filtering, search and six starter educational drafts. They are starter copy for review, not a claim of externally researched or published content. The domain, canonical URLs, sitemap and Search Console property are intentionally not guessed.
+
+
+## Netlify deployment preparation
+
+The repository root includes `netlify.toml` configured to build from `frontend`, run `npm run build` and publish `frontend/dist`. The `frontend/public/_redirects` file provides an SPA fallback so direct visits and refreshes on client-side routes resolve to the Vite entry point. This configuration is prepared but has not yet been validated by a live Netlify deployment. Connect the GitHub repository to Netlify and use the `dev` branch for a preview deployment; keep production on `main` until review and explicit release approval.
