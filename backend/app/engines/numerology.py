@@ -130,7 +130,9 @@ def mobile_analysis(mobile: str, dob: str) -> dict[str, Any]:
     pairs = [digits[i:i+2] for i in range(len(digits) - 1)]
     pair_rows = []
     for pair in pairs:
-        status = "bad" if pair in BAD_PAIRS else "good" if pair in GOOD_PAIRS else "neutral"
+        status = ("bad" if pair in BAD_PAIRS else
+                  "good" if pair in GOOD_PAIRS else
+                  "neutral" if pair in NEUTRAL_PAIRS else "unlisted")
         pair_rows.append({"pair": pair, "status": status})
     repeats = []
     for digit, count in Counter(digits).items():
@@ -146,7 +148,7 @@ def mobile_analysis(mobile: str, dob: str) -> dict[str, Any]:
         **personal, "mobile_number": digits, "compound_total": total,
         "root_total": total_root, "lo_shu": grid, "pairs": pair_rows,
         "pair_summary": {s: sum(p["status"] == s for p in pair_rows)
-                         for s in ("good", "neutral", "bad")},
+                         for s in ("good", "neutral", "bad", "unlisted")},
         "repeated_digits": repeats, "zero_count": digits.count("0"),
         "common_lucky_numbers": common_lucky, "combined_avoid_numbers": common_enemy,
         "traditional_preferred_totals": allowed_totals,
@@ -154,6 +156,7 @@ def mobile_analysis(mobile: str, dob: str) -> dict[str, Any]:
         "source_rule_notes": [
             "The uploaded course notes prefer totals 1, 3, 5 or 6, filtered against the user's birth/destiny number.",
             "The course notes classify adjacent two-digit combinations separately from compound/root totals.",
+            "Unlisted adjacent pairs are not automatically treated as neutral; they are returned as unlisted for review.",
             "Country code is excluded from Indian mobile pair analysis.",
         ],
         "cautions": [
