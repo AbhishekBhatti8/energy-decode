@@ -13,6 +13,7 @@ class ReportPdfTests(unittest.TestCase):
         pdf = render_personalised_report_pdf(payload)
         self.assertTrue(pdf.startswith(b"%PDF-"))
         self.assertGreater(len(pdf), 2500)
+        self.assertIn(b"%PDF-", pdf[:10])
 
     def test_pdf_requires_ten_year_forecast(self):
         payload = build_personalised_report(
