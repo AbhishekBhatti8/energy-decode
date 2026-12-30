@@ -2,9 +2,9 @@
 
 ## Purpose and status
 
-This document defines the first shared request contract for Astrology, Vastu,
-Astro-Vastu and Numerology. Tarot is intentionally excluded: Tarot consultations
-continue through the separate per-minute ChatWithClient channel.
+This document defines request contracts for Astrology, Vastu, Astro-Vastu,
+Numerology and free Tarot readings. Tarot is part of the new platform; the existing
+per-minute ChatWithClient consultation remains a separate paid channel.
 
 The Pydantic models currently validate request shapes only. They do not create
 customer records, save drafts, accept files, initiate payment or send reports.
@@ -91,3 +91,35 @@ final prices and fulfilment rules have not been confirmed.
 3. Add product-specific frontend forms and accessibility/mobile validation.
 4. Connect numerology fulfilment to the existing calculation and PDF modules.
 5. Add payment order creation, signature verification and idempotent webhook handling.
+
+## Freemium product model
+
+Every service pillar must provide useful free functionality before offering a paid
+upgrade. Free experiences should be complete enough to be genuinely useful and
+encourage repeat visits; they must not be artificial paywall teasers.
+
+| Service | Free experience | Paid upgrade |
+|---|---|---|
+| Astrology | Basic Kundli, planetary positions, Rashi, Nakshatra, Dasha overview, daily horoscope and basic matchmaking | Detailed Kundli/compatibility PDF, deeper Dasha interpretation and consultation |
+| Numerology | Moolank, Bhagyank, Chaldean name number, Lo Shu grid and basic yearly number | Personalised complete report, detailed name analysis, remedies and ten-year forecast |
+| Mobile numerology | Compound/root total and basic pair observations | Detailed analysis, candidate-number comparison and personalised recommendation |
+| Vastu | Direction finder, 8/16-direction grid and basic room-direction guidance | Floor-plan review, room-by-room report and tailored remedies |
+| Astro-Vastu | Basic property direction assessment and limited birth-number/astrology overview | Integrated property and birth-chart analysis with detailed report |
+| Tarot | Daily card, one-card and three-card readings with useful interpretations | Personalised consultation and detailed downloadable reading |
+
+## Free Tarot request contract
+
+The free Tarot request is anonymous and does not require a customer account,
+email address, phone number or paid-service intake form. It accepts reading type
+(daily card, one card or three cards), optional topic/question and language.
+The current validation endpoint does not yet draw cards or return interpretations.
+Card randomisation, deck metadata, no-reversal policy, daily draw identity and
+interpretation content must be implemented and tested separately.
+
+## Repeat-visit content
+
+Plan free daily/weekly experiences such as daily Tarot, daily horoscope and
+Panchang, daily number, personal month/year updates, festival calendar, and
+regularly refreshed spiritual reference content (mantras, Chalisa, kathas and
+educational Vastu/astrology/numerology articles). Content publishing remains
+subject to human review and approval.
