@@ -115,6 +115,21 @@ class NumerologyIntake(IntakeBase):
         return self
 
 
+
+class TarotReadingRequest(BaseModel):
+    """Anonymous free Tarot request; no customer contact details are required."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    service: Literal["tarot"]
+    reading_type: Literal["daily_card", "one_card", "three_card"] = "one_card"
+    topic: Literal[
+        "general", "career", "relationship", "finance", "personal_growth", "other"
+    ] = "general"
+    question: str | None = Field(default=None, max_length=500)
+    language: Literal["English", "Hindi", "Hinglish"] = "Hinglish"
+
+
 IntakePayload = Annotated[
     AstrologyIntake | VastuIntake | AstroVastuIntake | NumerologyIntake,
     Field(discriminator="service"),
