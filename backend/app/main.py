@@ -11,7 +11,7 @@ app = FastAPI(
 
 class NumerologyPreviewRequest(BaseModel):
     full_name: str = Field(min_length=1, max_length=120)
-    date_of_birth: str = Field(pattern=r"^\\d{4}-\\d{2}-\\d{2}$")
+    date_of_birth: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
     house_number: str | None = Field(default=None, max_length=30)
     mobile_number: str | None = Field(default=None, max_length=20)
     forecast_year: int | None = Field(default=None, ge=1900, le=2200)
