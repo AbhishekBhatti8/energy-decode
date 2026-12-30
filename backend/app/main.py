@@ -11,7 +11,7 @@ app = FastAPI(
 
 
 class MobileCompareRequest(BaseModel):
-    date_of_birth: str = Field(pattern=r"^\\d{4}-\\d{2}-\\d{2}$")
+    date_of_birth: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
     mobile_numbers: list[str] = Field(min_length=1, max_length=20)
     goal: str = Field(default="general", max_length=40)
 
