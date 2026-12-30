@@ -17,7 +17,7 @@ Implemented on the `dev` branch:
 - Service overview cards linking to six individual service detail routes.
 - Individual Tarot, Vastu, Numerology, Chakra & Energy, Pendulum Dowsing, and Courses & Training pages with enquiry CTAs.
 - Article search and category filtering, powered by a central article registry at `frontend/src/data/articles.js`.
-- Article records include editorial status, author, optional publication date and per-article SEO description fields. The six starter articles remain drafts requiring review.
+- Article records include editorial status, author, optional publication date and per-article SEO description fields. Draft and archived records are now excluded from public article listings and detail routes.
 - A lightweight article-registry validation script checks required fields, unique URL slugs, SEO description length, supported statuses and article body structure before production builds.
 - WhatsApp consultation links.
 - YouTube, Instagram and Facebook profile links.
@@ -32,7 +32,7 @@ Not yet production-complete:
 - XML sitemap, canonical production URLs and structured data.
 - Static rendering / pre-rendering for article SEO.
 - Accessibility, browser, responsive and production build verification.
-- Deployment configuration and production release.
+- Netlify configuration is prepared; production domain, deployment connection and release approval are still pending.
 
 The current article text is starter material and must be reviewed and expanded before publication. No search ranking or indexing outcome is guaranteed.
 
@@ -59,6 +59,7 @@ The current frontend package is intentionally lightweight. A backend, CMS, datab
 
 ```text
 .
+├── netlify.toml
 ├── docs/
 │   ├── DESIGN_SYSTEM_V1.md
 │   └── PUBLIC_CONTENT_SEO_PLAN.md
