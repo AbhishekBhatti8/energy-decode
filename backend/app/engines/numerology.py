@@ -53,7 +53,7 @@ LO_SHU_ORDER = (4, 9, 2, 3, 5, 7, 8, 1, 6)
 
 
 def digit_sum(value: str | int) -> int:
-    digits = re.sub(r"\\D", "", str(value))
+    digits = re.sub(r"\D", "", str(value))
     if not digits:
         raise ValueError("At least one digit is required.")
     return sum(int(ch) for ch in digits)
@@ -106,7 +106,7 @@ def chaldean_name(name: str) -> dict[str, Any]:
 
 
 def house_number(number: str) -> dict[str, int]:
-    digits = re.sub(r"\\D", "", number)
+    digits = re.sub(r"\D", "", number)
     if not digits:
         raise ValueError("House number must contain at least one digit.")
     compound = int(digits)
@@ -120,7 +120,7 @@ def personal_year(dob: str, year: int) -> dict[str, int]:
 
 
 def mobile_analysis(mobile: str, dob: str) -> dict[str, Any]:
-    digits = re.sub(r"\\D", "", mobile)
+    digits = re.sub(r"\D", "", mobile)
     if len(digits) != 10:
         raise ValueError("Enter the 10-digit Indian mobile number without country code.")
     personal = birth_and_destiny(dob)
