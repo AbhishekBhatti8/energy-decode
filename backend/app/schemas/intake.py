@@ -30,7 +30,7 @@ class IntakeBase(BaseModel):
     @field_validator("email")
     @classmethod
     def validate_email_format(cls, value):
-        if value is not None and not re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+", value):
+        if value is not None and not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", value):
             raise ValueError("Enter a valid email address.")
         return value
 
