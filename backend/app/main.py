@@ -2,6 +2,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from app.schemas.intake import IntakePayload, TarotReadingRequest, validate_intake_payload
 from app.api.google_drive_oauth import router as google_drive_oauth_router
+from app.services.storage.google_drive import get_drive_service, DriveNotConfiguredError
 
 from app.engines.numerology import numerology_profile
 from app.engines.mobile_selection import compare_mobile_numbers
@@ -61,6 +62,34 @@ def health_check():
         "status": "ok",
         "service": "energy-decode-api",
     }
+
+
+@app.get("/api/google-drive/check")
+def google_drive_connection_check():
+    """Check Drive API access without returning file names, IDs, or customer data."""
+    try:
+        service = get_drive_service()
+        service.files().list(
+            pageSize=1,
+            fields="files(id)",
+            q="trashed = false",
+        ).execute()
+        return {
+            "status": "connected",
+            "service": "google-drive",
+            "message": "Google Drive API authentication and access succeeded.",
+        }
+    except DriveNotConfiguredError:
+        raise HTTPException(
+            status_code=503,
+            detail="Google Drive is not configured. Check the required Railway environment variables.",
+        ) from None
+    except Exception as exc:
+        # Do not return provider response bodies or credential details to callers.
+        raise HTTPException(
+            status_code=502,
+            detail=f"Google Drive connection check failed ({type(exc).__name__}). Check Railway logs.",
+        ) from None
 
 
 @app.post("/api/numerology/mobile-compare")
