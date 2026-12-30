@@ -18,6 +18,7 @@ Implemented on the `dev` branch:
 - Individual Tarot, Vastu, Numerology, Chakra & Energy, Pendulum Dowsing, and Courses & Training pages with enquiry CTAs.
 - Article search and category filtering, powered by a central article registry at `frontend/src/data/articles.js`.
 - Article records include editorial status, author, optional publication date and per-article SEO description fields. The six starter articles remain drafts requiring review.
+- A lightweight article-registry validation script checks required fields, unique URL slugs, SEO description length, supported statuses and article body structure before production builds.
 - WhatsApp consultation links.
 - YouTube, Instagram and Facebook profile links.
 - Initial page titles and meta-description handling.
@@ -91,7 +92,8 @@ Run these from the `frontend/` directory:
 | Command | Purpose |
 |---|---|
 | `npm run dev` | Start the local Vite development server |
-| `npm run build` | Create a production build |
+| `npm run build` | Validate article content, then create a production build |
+| `npm run validate:content` | Check article fields, unique slugs, metadata length, status and body structure |
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run ESLint |
 
