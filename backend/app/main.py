@@ -1,5 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
+from app.schemas.intake import IntakePayload, validate_intake_payload
 
 from app.engines.numerology import numerology_profile
 from app.engines.mobile_selection import compare_mobile_numbers
@@ -29,6 +30,12 @@ class NumerologyPreviewRequest(BaseModel):
     house_number: str | None = Field(default=None, max_length=30)
     mobile_number: str | None = Field(default=None, max_length=20)
     forecast_year: int | None = Field(default=None, ge=1900, le=2200)
+
+
+@app.post("/api/intake/validate")
+def intake_validate(payload: IntakePayload):
+    """Validate service intake data without storing or echoing personal details."""
+    return validate_intake_payload(payload)
 
 
 @app.get("/health")
