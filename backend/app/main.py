@@ -2,11 +2,18 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from app.engines.numerology import numerology_profile
+from app.engines.mobile_selection import compare_mobile_numbers
 
 app = FastAPI(
     title="Energy Decode API",
     version="0.2.0",
 )
+
+
+class MobileCompareRequest(BaseModel):
+    date_of_birth: str = Field(pattern=r"^\\d{4}-\\d{2}-\\d{2}$")
+    mobile_numbers: list[str] = Field(min_length=1, max_length=20)
+    goal: str = Field(default="general", max_length=40)
 
 
 class NumerologyPreviewRequest(BaseModel):
@@ -23,6 +30,15 @@ def health_check():
         "status": "ok",
         "service": "energy-decode-api",
     }
+
+
+@app.post("/api/numerology/mobile-compare")
+def mobile_number_compare(payload: MobileCompareRequest):
+    """Compare user-supplied mobile candidates; no data is persisted."""
+    try:
+        return compare_mobile_numbers(payload.mobile_numbers, payload.date_of_birth, payload.goal)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 @app.post("/api/numerology/preview")
