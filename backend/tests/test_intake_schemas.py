@@ -6,7 +6,7 @@ from app.schemas.intake import (
     AstrologyIntake,
     AstroVastuIntake,
     BirthDetails,
-    NumerologyIntake,
+    NumerologyIntake,\n    TarotReadingRequest,
     VastuIntake,
 )
 
@@ -119,6 +119,15 @@ class IntakeSchemaTests(unittest.TestCase):
                     "country": "India",
                 },
             )
+
+    def test_free_tarot_request_needs_no_customer_contact_details(self):
+        payload = TarotReadingRequest(service="tarot", reading_type="three_card", topic="career")
+        self.assertEqual(payload.reading_type, "three_card")
+        self.assertEqual(payload.topic, "career")
+
+    def test_invalid_tarot_reading_type_is_rejected(self):
+        with self.assertRaises(ValidationError):
+            TarotReadingRequest(service="tarot", reading_type="five_card")
 
     def test_invalid_email_is_rejected(self):
         with self.assertRaises(ValidationError):
