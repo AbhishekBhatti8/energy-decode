@@ -76,6 +76,8 @@ def birth_and_destiny(dob: str) -> dict[str, int]:
         parsed = date.fromisoformat(dob)
     except ValueError as exc:
         raise ValueError("DOB must be a valid YYYY-MM-DD date.") from exc
+    if parsed.isoformat() != dob:
+        raise ValueError("DOB must use YYYY-MM-DD format.")
     return {
         "birth_number": reduce_number(digit_sum(str(parsed.day))),
         "destiny_number": reduce_number(digit_sum(parsed.strftime("%Y%m%d"))),
@@ -85,6 +87,8 @@ def birth_and_destiny(dob: str) -> dict[str, int]:
 def lo_shu_grid(dob: str) -> dict[str, Any]:
     parsed = date.fromisoformat(dob)
     # Class 1 examples include all DOB digits (including century digits).
+    if parsed.isoformat() != dob:
+        raise ValueError("DOB must use YYYY-MM-DD format.")
     counts = Counter(ch for ch in parsed.strftime("%d%m%Y") if ch != "0")
     return {
         "layout": [[4, 9, 2], [3, 5, 7], [8, 1, 6]],
