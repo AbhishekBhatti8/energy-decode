@@ -56,6 +56,10 @@ def render_personalised_report_pdf(payload: dict[str, Any]) -> bytes:
     grid = payload.get("lo_shu") or {}
     friendship = payload.get("friendship_analysis") or {}
     mobile = payload.get("mobile_analysis")
+    enrichment = payload.get("executive_summary") or {}
+    life_areas = payload.get("life_area_reflections") or []
+    remedies = payload.get("remedy_plan") or {}
+    action_plan = payload.get("90_day_action_plan") or []
     forecast = payload.get("ten_year_forecast") or {}
     if not details.get("full_name") or not details.get("date_of_birth"):
         raise ValueError("Report payload must include the customer's name and date of birth.")
@@ -127,7 +131,13 @@ def render_personalised_report_pdf(payload: dict[str, Any]) -> bytes:
     para("Chaldean name analysis • Birth profile • Lo Shu • Mobile numerology • 10-year Personal Year forecast", "sub")
     story.append(PageBreak())
 
-    heading("1. Your core numerology profile")
+    heading("1. Executive summary")
+    para(enrichment.get("profile", "Your numerology overview"))
+    para("Focus area: " + str(enrichment.get("focus_area", "general")).title())
+    para("Missing Lo Shu digits: " + (", ".join(map(str, enrichment.get("missing_digits", []))) or "None"))
+    para(enrichment.get("interpretation_note", ""), "small")
+
+    heading("2. Your core numerology profile")
     table([
         ["Profile", "Value"],
         ["Moolank / Birth Number", core.get("birth_number", "—")],
@@ -137,7 +147,7 @@ def render_personalised_report_pdf(payload: dict[str, Any]) -> bytes:
     ], [65 * mm, 95 * mm])
     para("Name letter values: " + ", ".join(map(str, (core.get("name_number") or {}).get("letter_values", []))), "small")
 
-    heading("2. Lo Shu grid")
+    heading("3. Lo Shu grid")
     layout = grid.get("layout", [[4, 9, 2], [3, 5, 7], [8, 1, 6]])
     counts = grid.get("counts", {})
     grid_rows = [["Position", "Number", "Occurrences"]]
@@ -149,7 +159,7 @@ def render_personalised_report_pdf(payload: dict[str, Any]) -> bytes:
     para("Repeated digits: " + (", ".join(f"{k} × {v}" for k, v in grid.get("repeated", {}).items()) or "None"), "body")
     para(f"Zero occurrences in date: {grid.get('zero_count', 0)}", "body")
 
-    heading("3. Number relationships")
+    heading("4. Number relationships")
     for label in ("birth_number_chart", "destiny_number_chart"):
         chart = friendship.get(label, {})
         title = "Birth number" if label == "birth_number_chart" else "Destiny number"
@@ -167,7 +177,7 @@ def render_personalised_report_pdf(payload: dict[str, Any]) -> bytes:
         para("Source-chart overlap requires careful interpretation: " + str(friendship["source_chart_overlaps"]), "small")
 
     if mobile:
-        heading("4. Mobile number analysis")
+        heading("5. Mobile number analysis")
         if mobile.get("mode") == "single_number":
             analysis = mobile.get("analysis", {})
             para("Mobile number: " + str(analysis.get("mobile_number", "—")))
@@ -195,11 +205,11 @@ def render_personalised_report_pdf(payload: dict[str, Any]) -> bytes:
             para("No mobile number was supplied for this report.")
 
     if payload.get("house_number"):
-        heading("5. House number")
+        heading("6. House number")
         house = payload["house_number"]
         para(f"Compound number: {house.get('compound_number')}  |  Root number: {house.get('root_number')}")
 
-    heading("6. Your 10-year Personal Year forecast")
+    heading("7. Your 10-year Personal Year forecast")
     para("Method: calendar-year Personal Year. The following are general traditional numerology themes authored for Energyy Decode, not content from the uploaded course PDFs.", "small")
     rows = [["Year", "Personal Year", "Theme"]]
     for item in forecast.get("years", []):
@@ -211,12 +221,44 @@ def render_personalised_report_pdf(payload: dict[str, Any]) -> bytes:
         para("Watch points: " + ", ".join(item.get("watch_points", [])))
         para("Reflection: " + str(item.get("reflection", "")))
 
-    heading("7. Methodology and limitations")
+    heading("8. Life-area reflections")
+    para("Use these prompts to connect traditional numerology themes with your own lived experience. They are questions for reflection, not claims about your future.")
+    for item in life_areas:
+        para(item.get("area", "Reflection"), "h2")
+        para(item.get("prompt", ""))
+
+    heading("9. Personal remedies and crystal guidance")
+    para(remedies.get("note", "Optional traditional practices for reflection."), "small")
+    for item in remedies.get("practices", []):
+        para(item.get("practice", ""), "h2")
+        para("Suggested rhythm: " + str(item.get("frequency", "")))
+        para(item.get("action", ""))
+    para("Optional crystals for your selected focus", "h2")
+    crystal_rows = [["Crystal", "Traditional association", "Simple symbolic use"]]
+    for item in remedies.get("crystal_guidance", []):
+        crystal_rows.append([item.get("crystal", ""), item.get("traditional_association", ""), item.get("simple_use", "")])
+    if len(crystal_rows) > 1:
+        table(crystal_rows, [32 * mm, 48 * mm, 80 * mm])
+    para("Crystal safety and evidence", "h2")
+    for item in remedies.get("crystal_safety", []):
+        para("• " + str(item), "small")
+
+    heading("10. Your 7 / 30 / 90-day action plan")
+    for phase in action_plan:
+        para(phase.get("horizon", "Next steps"), "h2")
+        for action in phase.get("actions", []):
+            para("• " + str(action))
+
+    heading("11. Reflection questions")
+    for question in payload.get("reflection_questions", []):
+        para("• " + str(question))
+
+    heading("12. Methodology and limitations")
     for key, value in (payload.get("methodology") or {}).items():
         para(f"{key.replace('_', ' ').title()}: {value}", "small")
     for item in payload.get("limitations", []):
         para("• " + str(item), "small")
-    para("This report is based on traditional numerology beliefs and is intended for personal reflection. It is not scientifically validated and does not diagnose or reliably predict health, legal, financial, relationship or other life outcomes.", "body")
+    para("This report is based on traditional numerology beliefs and is intended for personal reflection. Numerology is not scientifically validated and does not diagnose or reliably predict health, legal, financial, relationship or other life outcomes. Crystal practices are optional symbolic practices and must never replace medical or mental-health care.", "body")
 
     doc.build(story, onFirstPage=_page_number, onLaterPages=_page_number)
     return buffer.getvalue()
