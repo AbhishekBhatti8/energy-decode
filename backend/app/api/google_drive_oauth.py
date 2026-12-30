@@ -77,8 +77,47 @@ def start_google_drive_oauth():
 
 
 @router.get("/callback", response_class=HTMLResponse)
-def google_drive_oauth_callback(
-    request_url: Annotated[str, Query(alias="__request_url")] = "",
-):
-    # The actual callback URL is read from the incoming request in the route below.
-    raise HTTPException(status_code=500, detail="OAuth callback handler was not initialised")
+def google_drive_oauth_callback(request: Request):
+    signed_state = request.query_params.get("state", "")
+    try:
+        state_payload = _serializer().loads(signed_state, max_age=STATE_MAX_AGE_SECONDS)
+    except (BadSignature, SignatureExpired) as exc:
+        raise HTTPException(status_code=400, detail="OAuth state is invalid or expired. Start the connection again.") from exc
+    if state_payload.get("purpose") != "google-drive-refresh-token":
+        raise HTTPException(status_code=400, detail="Unexpected OAuth state.")
+
+    if request.query_params.get("error"):
+        raise HTTPException(status_code=400, detail="Google authorisation was cancelled or denied.")
+
+    flow = _flow(state=signed_state)
+    try:
+        flow.fetch_token(authorization_response=str(request.url))
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail="Google token exchange failed. Check the redirect URI and OAuth client configuration.") from exc
+
+    refresh_token = flow.credentials.refresh_token
+    if not refresh_token:
+        raise HTTPException(
+            status_code=400,
+            detail="Google did not return a refresh token. Revoke this app's access in your Google Account and start again with consent.",
+        )
+
+    safe_token = html.escape(refresh_token)
+    page = f"""<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Energyy Decode — Drive connected</title></head>
+<body style="font-family:Arial,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;line-height:1.5">
+<h2>Google Drive authorisation successful</h2>
+<p>Copy this refresh token into the backend hosting environment variable
+<code>GOOGLE_DRIVE_REFRESH_TOKEN</code>. Do not share it or commit it to GitHub.</p>
+<textarea id="token" readonly style="width:100%;height:90px">{safe_token}</textarea>
+<p><button onclick="navigator.clipboard.writeText(document.getElementById('token').value)">Copy refresh token</button></p>
+<p>After saving it in the backend environment, remove <code>GOOGLE_OAUTH_SETUP_USERNAME</code>,
+<code>GOOGLE_OAUTH_SETUP_PASSWORD</code> and <code>GOOGLE_OAUTH_STATE_SECRET</code>
+from the service environment and redeploy. Keep the Drive client ID, client secret,
+refresh token and redirect URI.</p>
+</body></html>"""
+    return HTMLResponse(
+        page,
+        headers={"Cache-Control": "no-store, max-age=0", "Pragma": "no-cache", "Referrer-Policy": "no-referrer"},
+    )
