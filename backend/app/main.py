@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
-from app.schemas.intake import IntakePayload, validate_intake_payload
+from app.schemas.intake import IntakePayload, TarotReadingRequest, validate_intake_payload
 
 from app.engines.numerology import numerology_profile
 from app.engines.mobile_selection import compare_mobile_numbers
@@ -30,6 +30,19 @@ class NumerologyPreviewRequest(BaseModel):
     house_number: str | None = Field(default=None, max_length=30)
     mobile_number: str | None = Field(default=None, max_length=20)
     forecast_year: int | None = Field(default=None, ge=1900, le=2200)
+
+
+@app.post("/api/tarot/reading/validate")
+def tarot_reading_validate(payload: TarotReadingRequest):
+    """Validate an anonymous free Tarot reading request; drawing is not implemented yet."""
+    return {
+        "valid": True,
+        "service": "tarot",
+        "reading_type": payload.reading_type,
+        "topic": payload.topic,
+        "next_step": "card_draw_not_yet_implemented",
+        "message": "Tarot request validated. Card selection and interpretation are not enabled yet.",
+    }
 
 
 @app.post("/api/intake/validate")
